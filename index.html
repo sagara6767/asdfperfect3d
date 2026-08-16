@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIUNDAZ // DARK FRONTIER</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #020307;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+canvas {
+    display: block;
+}
+
+/* ================= MENU ================= */
+
+#menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at center,
+        #122638 0%,
+        #050a12 45%,
+        #010207 100%);
+}
+
+.menuBox {
+    width: min(900px, 90vw);
+    padding: 60px;
+    border: 1px solid #27dcff;
+    background: rgba(3, 10, 18, 0.9);
+
+    box-shadow:
+        0 0 50px #00d9ff22,
+        inset 0 0 50px #00d9ff0b;
+}
+
+.logo {
+    font-size: clamp(50px, 9vw, 100px);
+    font-weight: 900;
+    letter-spacing: 15px;
+
+    color: #eaffff;
+
+    text-shadow:
+        0 0 10px #00d9ff,
+        0 0 40px #008cff;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #43dfff;
+    letter-spacing: 7px;
+}
+
+.story {
+    margin-top: 45px;
+    margin-bottom: 35px;
+
+    color: #9db5c2;
+    line-height: 1.8;
+}
+
+button {
+    border: 1px solid #29ddff;
+    background: #07151e;
+    color: #c8f9ff;
+
+    padding: 17px 40px;
+
+    font-size: 15px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0c3040;
+    box-shadow: 0 0 25px #00d9ff55;
+}
+
+.small {
+    margin-top: 25px;
+    color: #607985;
+    line-height: 1.7;
+}
+
+/* ================= HUD ================= */
+
+#hud {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    pointer-events: none;
+}
+
+.top {
+    position: absolute;
+    top: 22px;
+    left: 25px;
+}
+
+.chapter {
+    color: #48eaff;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.objective {
+    margin-top: 8px;
+
+    font-size: 19px;
+
+    text-shadow: 0 0 10px #00d9ff;
+}
+
+/* ================= BARS ================= */
+
+.bars {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+
+    width: 330px;
+}
+
+.barLabel {
+    margin-top: 7px;
+
+    color: #78929e;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.bar {
+    height: 14px;
+
+    margin-top: 4px;
+
+    background: #101820;
+    border: 1px solid #344d5a;
+}
+
+.fill {
+    width: 100%;
+    height: 100%;
+
+    transition: width 0.15s;
+}
+
+#hpFill {
+    background: linear-gradient(
+        90deg,
+        #ff2847,
+        #ff7652
+    );
+
+    box-shadow: 0 0 12px #ff334d;
+}
+
+#shieldFill {
+    background: linear-gradient(
+        90deg,
+        #009cff,
+        #67f5ff
+    );
+
+    box-shadow: 0 0 12px #00d9ff;
+}
+
+/* ================= AMMO ================= */
+
+.ammo {
+    position: absolute;
+
+    right: 30px;
+    bottom: 25px;
+
+    font-size: 30px;
+
+    text-shadow: 0 0 10px #00d9ff;
+}
+
+/* ================= SKILLS ================= */
+
+.skills {
+    position: absolute;
+
+    right: 30px;
+    top: 25px;
+
+    display: flex;
+    gap: 8px;
+}
+
+.skill {
+    padding: 8px 12px;
+
+    border: 1px solid #315e70;
+
+    background: #071018cc;
+
+    font-size: 11px;
+}
+
+/* ================= CROSSHAIR ================= */
+
+#crosshair {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 22px;
+    height: 22px;
+
+    transform: translate(-50%, -50%);
+}
+
+#crosshair::before {
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+    height: 1px;
+
+    top: 10px;
+
+    background: #75f4ff;
+
+    box-shadow: 0 0 8px #00d9ff;
+}
+
+#crosshair::after {
+    content: "";
+
+    position: absolute;
+
+    width: 1px;
+    height: 22px;
+
+    left: 10px;
+
+    background: #75f4ff;
+
+    box-shadow: 0 0 8px #00d9ff;
+}
+
+/* ================= BOSS ================= */
+
+#bossBar {
+    display: none;
+
+    position: absolute;
+
+    top: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(650px, 70vw);
+}
+
+#bossName {
+    margin-bottom: 7px;
+
+    text-align: center;
+
+    color: #ff4565;
+
+    font-weight: bold;
+
+    letter-spacing: 5px;
+}
+
+#bossFill {
+    width: 100%;
+    height: 13px;
+
+    background: #ff2149;
+
+    box-shadow: 0 0 20px #ff2149;
+}
+
+/* ================= MESSAGE ================= */
+
+#message {
+    position: absolute;
+
+    left: 50%;
+    bottom: 120px;
+
+    transform: translateX(-50%);
+
+    width: min(800px, 80vw);
+
+    padding: 15px;
+
+    text-align: center;
+
+    color: #b9d7df;
+
+    background: rgba(2, 8, 14, 0.75);
+
+    border-left: 2px solid #25dcff;
+
+    opacity: 0;
+
+    transition: opacity 0.3s;
+}
+
+/* ================= DAMAGE ================= */
+
+#damageFlash {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(255, 0, 40, 0.25);
+
+    opacity: 0;
+}
+
+/* ================= CUTSCENE ================= */
+
+#cutscene {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #020307;
+}
+
+.cutBox {
+    width: min(850px, 90vw);
+
+    padding: 30px;
+
+    border-left: 2px solid #37e7ff;
+}
+
+.cutTitle {
+    margin-bottom: 20px;
+
+    color: #42eaff;
+
+    letter-spacing: 5px;
+}
+
+.cutText {
+    color: #b6ccd4;
+
+    font-size: 18px;
+
+    line-height: 2;
+}
+
+/* ================= END ================= */
+
+#endScreen {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 300;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: rgba(1, 2, 7, 0.95);
+}
+
+.endTitle {
+    font-size: clamp(45px, 8vw, 80px);
+
+    letter-spacing: 10px;
+
+    color: #65efff;
+
+    text-shadow:
+        0 0 20px #00d9ff,
+        0 0 50px #008cff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     MAIN MENU
+===================================================== -->
+
+<div id="menu">
+
+    <div class="menuBox">
+
+        <div class="logo">
+            LIUNDAZ
+        </div>
+
+        <div class="subtitle">
+            DARK FRONTIER
+        </div>
+
+        <div class="story">
+
+            2149년.<br><br>
+
+            외곽 우주기지 <b>LIUNDAZ</b>와의 통신이 끊겼다.
+
+            <br><br>
+
+            마지막으로 남은 통신 기록은 단 하나였다.
+
+            <br><br>
+
+            <span style="color:#4aeaff">
+                「기지 내부에 우리가 만든 것이 아닌 무언가가 있다.」
+            </span>
+
+            <br><br>
+
+            당신은 마지막 방어 병력이다.
+
+            <br>
+
+            기지 중심부로 진입해 모든 적대 개체를 제거해야 한다.
+
+        </div>
+
+        <button onclick="startGame()">
+            INITIALIZE MISSION
+        </button>
+
+        <div class="small">
+
+            WASD — 이동<br>
+            마우스 — 시점 이동<br>
+            좌클릭 — 사격<br>
+            우클릭 — 방패<br>
+            Q — PHASE BLAST<br>
+            E — SHOCKWAVE<br>
+            R — OVERDRIVE<br>
+            F — 재장전<br>
+            ESC — 마우스 잠금 해제
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     HUD
+===================================================== -->
+
+<div id="hud">
+
+    <div class="top">
+
+        <div class="chapter" id="chapter">
+            CHAPTER 01
+        </div>
+
+        <div class="objective" id="objective">
+            LIUNDAZ 외곽 방어선을 확보하라
+        </div>
+
+    </div>
+
+
+    <!-- BOSS -->
+
+    <div id="bossBar">
+
+        <div id="bossName">
+            BOSS
+        </div>
+
+        <div class="bar">
+
+            <div id="bossFill"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="skills">
+
+        <div class="skill">
+            Q · PHASE
+        </div>
+
+        <div class="skill">
+            E · SHOCKWAVE
+        </div>
+
+        <div class="skill">
+            R · OVERDRIVE
+        </div>
+
+    </div>
+
+
+    <!-- CROSSHAIR -->
+
+    <div id="crosshair"></div>
+
+
+    <!-- MESSAGE -->
+
+    <div id="message"></div>
+
+
+    <!-- HEALTH -->
+
+    <div class="bars">
+
+        <div class="barLabel">
+            VITALITY
+        </div>
+
+        <div class="bar">
+            <div
+                class="fill"
+                id="hpFill">
+            </div>
+        </div>
+
+
+        <div class="barLabel">
+            ENERGY SHIELD
+        </div>
+
+        <div class="bar">
+            <div
+                class="fill"
+                id="shieldFill">
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- AMMO -->
+
+    <div class="ammo">
+
+        <span id="ammo">
+            30
+        </span>
+
+        / 120
+
+    </div>
+
+
+    <div id="damageFlash"></div>
+
+</div>
+
+
+<!-- =====================================================
+     CUTSCENE
+===================================================== -->
+
+<div id="cutscene">
+
+    <div class="cutBox">
+
+        <div
+            class="cutTitle"
+            id="cutTitle">
+        </div>
+
+        <div
+            class="cutText"
+            id="cutText">
+        </div>
+
+        <br>
+
+        <button onclick="closeCutscene()">
+            CONTINUE
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     END SCREEN
+===================================================== -->
+
+<div id="endScreen">
+
+    <div>
+
+        <div
+            class="endTitle"
+            id="endTitle">
+        </div>
+
+        <div
+            class="small"
+            id="endText">
+        </div>
+
+        <button onclick="location.reload()">
+            RETURN TO MAIN MENU
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- THREE.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+
+<script>
+
+/* =========================================================
+   GAME VARIABLES
+========================================================= */
+
+let scene;
+let camera;
+let renderer;
+let clock;
+
+let gameStarted = false;
+let paused = false;
+
+const keys = {};
+
+let cameraYaw = 0;
+let cameraPitch = 0;
+
+let player = {
+
+    hp: 100,
+
+    shield: 100,
+
+    ammo: 30,
+
+    maxAmmo: 120,
+
+    speed: 0.11,
+
+    damage: 20,
+
+    cooldown: 0,
+
+    shieldOn: false,
+
+    overdrive: 0,
+
+    x: 0,
+
+    z: 10
+
+};
+
+let bullets = [];
+let enemyBullets = [];
+let enemies = [];
+let missiles = [];
+let portals = [];
+
+let wave = 0;
+
+let boss = null;
+let bossActive = false;
+
+
+/* =========================================================
+   UI
+========================================================= */
+
+const menu =
+    document.getElementById("menu");
+
+const hud =
+    document.getElementById("hud");
+
+const chapter =
+    document.getElementById("chapter");
+
+const objective =
+    document.getElementById("objective");
+
+const message =
+    document.getElementById("message");
+
+const bossBar =
+    document.getElementById("bossBar");
+
+const bossFill =
+    document.getElementById("bossFill");
+
+const bossName =
+    document.getElementById("bossName");
+
+const cutscene =
+    document.getElementById("cutscene");
+
+const cutTitle =
+    document.getElementById("cutTitle");
+
+const cutText =
+    document.getElementById("cutText");
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+function startGame() {
+
+    menu.style.display = "none";
+
+    hud.style.display = "block";
+
+    init3D();
+
+    gameStarted = true;
+
+    showStory(
+        "LIUNDAZ // INCOMING",
+        "기지 외곽 방어선에 도착했다.<br><br>" +
+        "통신은 완전히 죽어 있다.<br>" +
+        "하지만 내부에서 무언가 움직이고 있다."
+    );
+}
+
+
+/* =========================================================
+   STORY
+========================================================= */
+
+function showStory(title, text) {
+
+    paused = true;
+
+    cutTitle.textContent = title;
+
+    cutText.innerHTML = text;
+
+    cutscene.style.display = "flex";
+}
+
+
+function closeCutscene() {
+
+    cutscene.style.display = "none";
+
+    paused = false;
+
+    // 첫 스테이지 시작
+    if (wave === 0) {
+        wave = 1;
+        startWave();
+        return;
+    }
+
+    // 2~5 스테이지 시작
+    if (wave >= 1 && wave <= 5) {
+        startWave();
+        return;
+    }
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+function showMessage(text, time = 2500) {
+
+    message.textContent = text;
+
+    message.style.opacity = "1";
+
+    setTimeout(() => {
+
+        message.style.opacity = "0";
+
+    }, time);
+}
+
+
+/* =========================================================
+   INITIALIZE 3D
+========================================================= */
+
+function init3D() {
+
+    scene = new THREE.Scene();
+
+    scene.background =
+        new THREE.Color(0x02050a);
+
+    scene.fog =
+        new THREE.FogExp2(
+            0x02050a,
+            0.018
+        );
+
+
+    camera =
+        new THREE.PerspectiveCamera(
+            75,
+            window.innerWidth /
+            window.innerHeight,
+            0.1,
+            300
+        );
+
+    camera.position.set(
+        0,
+        2,
+        10
+    );
+
+
+    renderer =
+        new THREE.WebGLRenderer({
+            antialias: true
+        });
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    renderer.setPixelRatio(
+        Math.min(
+            window.devicePixelRatio,
+            2
+        )
+    );
+
+    renderer.shadowMap.enabled = true;
+
+
+    document.body.appendChild(
+        renderer.domElement
+    );
+
+
+    clock = new THREE.Clock();
+
+
+    createLights();
+
+    createBase();
+
+    createPlayerWeapon();
+
+    createStars();
+
+
+    /* =====================================
+       마우스 잠금
+    ===================================== */
+
+    renderer.domElement.addEventListener(
+        "click",
+        () => {
+
+            if (!gameStarted)
+                return;
+
+            renderer.domElement.requestPointerLock();
+
+        }
+    );
+
+
+    animate();
+}
+
+
+/* =========================================================
+   LIGHTS
+========================================================= */
+
+function createLights() {
+
+    const ambient =
+        new THREE.AmbientLight(
+            0x18222d,
+            1.6
+        );
+
+    scene.add(ambient);
+
+
+    const light =
+        new THREE.DirectionalLight(
+            0x5caeff,
+            2
+        );
+
+    light.position.set(
+        20,
+        40,
+        10
+    );
+
+    light.castShadow = true;
+
+    scene.add(light);
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+function createBase() {
+
+    const floor =
+        new THREE.Mesh(
+            new THREE.PlaneGeometry(
+                90,
+                90
+            ),
+
+            new THREE.MeshStandardMaterial({
+                color: 0x071018,
+                roughness: 0.9,
+                metalness: 0.5
+            })
+        );
+
+    floor.rotation.x =
+        -Math.PI / 2;
+
+    floor.receiveShadow = true;
+
+    scene.add(floor);
+
+
+    /* GRID */
+
+    const grid =
+        new THREE.GridHelper(
+            90,
+            45,
+            0x164e62,
+            0x082331
+        );
+
+    grid.position.y = 0.02;
+
+    scene.add(grid);
+
+
+    /* WALLS */
+
+    const wallMaterial =
+        new THREE.MeshStandardMaterial({
+            color: 0x101923,
+            metalness: 0.8,
+            roughness: 0.4
+        });
+
+
+    for (let side of [-1, 1]) {
+
+        const wall =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(
+                    90,
+                    12,
+                    2
+                ),
+                wallMaterial
+            );
+
+        wall.position.set(
+            0,
+            6,
+            side * 45
+        );
+
+        scene.add(wall);
+    }
+
+
+    for (let side of [-1, 1]) {
+
+        const wall =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(
+                    2,
+                    12,
+                    90
+                ),
+                wallMaterial
+            );
+
+        wall.position.set(
+            side * 45,
+            6,
+            0
+        );
+
+        scene.add(wall);
+    }
+
+
+    /* CENTRAL TOWER */
+
+    const tower =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(
+                5,
+                7,
+                15,
+                12
+            ),
+
+            new THREE.MeshStandardMaterial({
+                color: 0x0b1620,
+                metalness: 1,
+                roughness: 0.2
+            })
+        );
+
+    tower.position.y = 7.5;
+
+    scene.add(tower);
+
+
+    /* NEON PILLARS */
+
+    for (let i = 0; i < 16; i++) {
+
+        const angle =
+            i / 16 * Math.PI * 2;
+
+        const x =
+            Math.cos(angle) * 35;
+
+        const z =
+            Math.sin(angle) * 35;
+
+
+        const pillar =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(
+                    0.5,
+                    8,
+                    0.5
+                ),
+
+                new THREE.MeshStandardMaterial({
+
+                    color: 0x09222b,
+
+                    emissive: 0x00bfff,
+
+                    emissiveIntensity: 3
+
+                })
+            );
+
+        pillar.position.set(
+            x,
+            4,
+            z
+        );
+
+        scene.add(pillar);
+    }
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+function createStars() {
+
+    const geometry =
+        new THREE.BufferGeometry();
+
+    const vertices = [];
+
+
+    for (let i = 0; i < 2000; i++) {
+
+        vertices.push(
+
+            (Math.random() - 0.5) * 400,
+
+            Math.random() * 180,
+
+            (Math.random() - 0.5) * 400
+
+        );
+
+    }
+
+
+    geometry.setAttribute(
+        "position",
+
+        new THREE.Float32BufferAttribute(
+            vertices,
+            3
+        )
+    );
+
+
+    const material =
+        new THREE.PointsMaterial({
+            color: 0x74dfff,
+            size: 0.25
+        });
+
+
+    scene.add(
+        new THREE.Points(
+            geometry,
+            material
+        )
+    );
+}
+
+
+/* =========================================================
+   PLAYER WEAPON
+========================================================= */
+
+let weapon;
+
+
+function createPlayerWeapon() {
+
+    weapon =
+        new THREE.Group();
+
+
+    const body =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                0.3,
+                0.3,
+                1.2
+            ),
+
+            new THREE.MeshStandardMaterial({
+                color: 0x222c35,
+                metalness: 1,
+                roughness: 0.3
+            })
+        );
+
+
+    body.position.set(
+        0.35,
+        -0.3,
+        -0.7
+    );
+
+
+    weapon.add(body);
+
+
+    const barrel =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(
+                0.06,
+                0.06,
+                0.8,
+                8
+            ),
+
+            new THREE.MeshBasicMaterial({
+                color: 0x53eaff
+            })
+        );
+
+
+    barrel.rotation.x =
+        Math.PI / 2;
+
+
+    barrel.position.set(
+        0.35,
+        -0.3,
+        -1.3
+    );
+
+
+    weapon.add(barrel);
+
+
+    camera.add(weapon);
+
+    scene.add(camera);
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    e => {
+
+        keys[e.code] = true;
+
+
+        if (e.code === "KeyQ")
+            phaseBlast();
+
+
+        if (e.code === "KeyE")
+            shockwave();
+
+
+        if (e.code === "KeyR")
+            overdrive();
+
+
+        if (e.code === "KeyF")
+            reload();
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    e => {
+
+        keys[e.code] = false;
+
+    }
+);
+
+
+/* =========================================================
+   MOUSE BUTTONS
+========================================================= */
+
+document.addEventListener(
+    "mousedown",
+    e => {
+
+        if (!gameStarted || paused)
+            return;
+
+
+        if (e.button === 0) {
+
+            shoot();
+
+        }
+
+
+        if (e.button === 2) {
+
+            player.shieldOn = true;
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "mouseup",
+    e => {
+
+        if (e.button === 2) {
+
+            player.shieldOn = false;
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "contextmenu",
+    e => {
+
+        e.preventDefault();
+
+    }
+);
+
+
+/* =========================================================
+   마우스 LOOK
+   마인크래프트 스타일
+========================================================= */
+
+document.addEventListener(
+    "mousemove",
+    e => {
+
+        if (
+            !renderer ||
+            document.pointerLockElement !==
+            renderer.domElement
+        ) {
+
+            return;
+
+        }
+
+
+        /* 좌우 */
+
+        cameraYaw -=
+            e.movementX * 0.0025;
+
+
+        /* 위아래 */
+
+        cameraPitch -=
+            e.movementY * 0.0025;
+
+
+        /* 고개를 너무 뒤집지 못하게 제한 */
+
+        cameraPitch =
+            THREE.MathUtils.clamp(
+                cameraPitch,
+
+                -Math.PI / 2 + 0.05,
+
+                Math.PI / 2 - 0.05
+            );
+
+    }
+);
+
+
+/* =========================================================
+   PLAYER MOVEMENT
+========================================================= */
+
+function updatePlayer() {
+
+    if (paused)
+        return;
+
+
+    let forward = 0;
+    let right = 0;
+
+
+    if (keys["KeyW"])
+        forward += 1;
+
+    if (keys["KeyS"])
+        forward -= 1;
+
+    if (keys["KeyD"])
+        right += 1;
+
+    if (keys["KeyA"])
+        right -= 1;
+
+
+    const direction =
+        new THREE.Vector3(
+            right,
+            0,
+            -forward
+        );
+
+
+    if (direction.length() > 0)
+        direction.normalize();
+
+
+    /* 카메라 방향 기준 이동 */
+
+    direction.applyAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        cameraYaw
+    );
+
+
+    player.x +=
+        direction.x *
+        player.speed;
+
+    player.z +=
+        direction.z *
+        player.speed;
+
+
+    /* 맵 밖으로 못 나가게 */
+
+    player.x =
+        THREE.MathUtils.clamp(
+            player.x,
+            -42,
+            42
+        );
+
+    player.z =
+        THREE.MathUtils.clamp(
+            player.z,
+            -42,
+            42
+        );
+
+
+    /* 카메라 위치 */
+
+    camera.position.x =
+        player.x;
+
+    camera.position.z =
+        player.z;
+
+
+    /* 카메라 회전 */
+
+    camera.rotation.order =
+        "YXZ";
+
+    camera.rotation.y =
+        cameraYaw;
+
+    camera.rotation.x =
+        cameraPitch;
+
+
+    /* 총 흔들림 */
+
+    if (
+        keys["KeyW"] ||
+        keys["KeyA"] ||
+        keys["KeyS"] ||
+        keys["KeyD"]
+    ) {
+
+        const t =
+            performance.now() * 0.01;
+
+        weapon.position.y =
+            Math.sin(t) * 0.025;
+
+    }
+
+
+    /* 총 발사 쿨타임 */
+
+    if (player.cooldown > 0)
+        player.cooldown--;
+
+
+    /* 방패 회복 */
+
+    if (
+        !player.shieldOn &&
+        player.shield < 100
+    ) {
+
+        player.shield += 0.08;
+
+    }
+
+
+    /* 오버드라이브 */
+
+    if (player.overdrive > 0)
+        player.overdrive--;
+}
+
+
+/* =========================================================
+   SHOOT
+========================================================= */
+
+function shoot() {
+
+    if (player.cooldown > 0)
+        return;
+
+
+    if (player.ammo <= 0) {
+
+        showMessage(
+            "탄약 부족 — F 로 재장전"
+        );
+
+        return;
+    }
+
+
+    player.ammo--;
+
+
+    player.cooldown =
+        player.overdrive > 0
+        ? 3
+        : 8;
+
+
+    const direction =
+        new THREE.Vector3(
+            0,
+            0,
+            -1
+        );
+
+
+    direction.applyQuaternion(
+        camera.quaternion
+    );
+
+
+    const start =
+        camera.position.clone();
+
+
+    start.add(
+        direction
+            .clone()
+            .multiplyScalar(1)
+    );
+
+
+    const mesh =
+        new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                0.08,
+                8,
+                8
+            ),
+
+            new THREE.MeshBasicMaterial({
+                color: 0x55efff
+            })
+
+        );
+
+
+    mesh.position.copy(start);
+
+    scene.add(mesh);
+
+
+    bullets.push({
+
+        mesh: mesh,
+
+        direction: direction,
+
+        life: 80,
+
+        damage:
+            player.overdrive > 0
+            ? player.damage * 2
+            : player.damage
+
+    });
+}
+
+
+/* =========================================================
+   BULLETS
+========================================================= */
+
+function updateBullets() {
+
+    for (
+        let i = bullets.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const bullet =
+            bullets[i];
+
+
+        bullet.mesh.position.add(
+            bullet.direction
+                .clone()
+                .multiplyScalar(0.9)
+        );
+
+
+        bullet.life--;
+
+
+        let hit = false;
+
+
+        /* 적 */
+
+        for (
+            let j = enemies.length - 1;
+            j >= 0;
+            j--
+        ) {
+
+            const enemy =
+                enemies[j];
+
+
+            if (
+                bullet.mesh.position
+                    .distanceTo(
+                        enemy.mesh.position
+                    ) < 1.2
+            ) {
+
+                enemy.hp -=
+                    bullet.damage;
+
+
+                createExplosion(
+                    enemy.mesh.position,
+                    0x00dfff
+                );
+
+
+                hit = true;
+
+
+                if (enemy.hp <= 0)
+                    killEnemy(j);
+
+
+                break;
+            }
+        }
+
+
+        /* 보스 */
+
+        if (
+            boss &&
+
+            bullet.mesh.position
+                .distanceTo(
+                    boss.mesh.position
+                ) < 3
+        ) {
+
+            boss.hp -=
+                bullet.damage;
+
+
+            createExplosion(
+                bullet.mesh.position,
+                0xff3355
+            );
+
+
+            hit = true;
+
+
+            if (boss.hp <= 0)
+                defeatBoss();
+
+        }
+
+
+        if (
+            hit ||
+            bullet.life <= 0
+        ) {
+
+            scene.remove(
+                bullet.mesh
+            );
+
+            bullets.splice(i, 1);
+
+        }
+    }
+}
+
+
+/* =========================================================
+   RELOAD
+========================================================= */
+
+function reload() {
+
+    if (player.ammo >= 30)
+        return;
+
+
+    player.ammo = 30;
+
+    showMessage(
+        "RELOADING..."
+    );
+}
+
+
+/* =========================================================
+   SPAWN ENEMY
+========================================================= */
+
+function spawnEnemy(
+    type = "grunt"
+) {
+
+    const elite =
+        type === "elite";
+
+
+    const color =
+        elite
+        ? 0xff315f
+        : 0xff7a38;
+
+
+    const geometry =
+        elite
+
+        ? new THREE.IcosahedronGeometry(
+            1.5,
+            1
+        )
+
+        : new THREE.BoxGeometry(
+            1.4,
+            1.8,
+            1.4
+        );
+
+
+    const material =
+        new THREE.MeshStandardMaterial({
+
+            color: color,
+
+            emissive: color,
+
+            emissiveIntensity: 1.3,
+
+            metalness: 0.7,
+
+            roughness: 0.3
+
+        });
+
+
+    const mesh =
+        new THREE.Mesh(
+            geometry,
+            material
+        );
+
+
+    const angle =
+        Math.random() *
+        Math.PI * 2;
+
+
+    const radius =
+        18 +
+        Math.random() * 18;
+
+
+    mesh.position.set(
+
+        Math.cos(angle) * radius,
+
+        1,
+
+        Math.sin(angle) * radius
+
+    );
+
+
+    scene.add(mesh);
+
+
+    enemies.push({
+
+        mesh: mesh,
+
+        hp: elite ? 80 : 40,
+
+        maxHp: elite ? 80 : 40,
+
+        speed: elite ? 0.035 : 0.025,
+
+        cooldown:
+            50 +
+            Math.random() * 80,
+
+        type: type
+
+    });
+}
+
+
+/* =========================================================
+   WAVES
+========================================================= */
+
+function startWave() {
+
+    if (wave <= 5) {
+
+        chapter.textContent =
+            "CHAPTER 0" + wave;
+
+
+        objective.textContent =
+            "적대 개체를 제거하라";
+
+
+        const count =
+            5 + wave * 3;
+
+
+        for (
+            let i = 0;
+            i < count;
+            i++
+        ) {
+
+            spawnEnemy(
+
+                wave >= 3 &&
+                i % 5 === 0
+
+                ? "elite"
+
+                : "grunt"
+
+            );
+
+        }
+
+
+        showMessage(
+            "WAVE " +
+            wave +
+            " // 적대 생명체 접근",
+            3000
+        );
+
+    }
+
+    else {
+
+        startBoss();
+
+    }
+}
+
+
+/* =========================================================
+   ENEMY AI
+========================================================= */
+
+function updateEnemies() {
+
+    for (let i = 0; i < enemies.length; i++) {
+
+        const enemy =
+            enemies[i];
+
+
+        const target =
+            new THREE.Vector3(
+                player.x,
+                1,
+                player.z
+            );
+
+
+        const direction =
+            target.sub(
+                enemy.mesh.position
+            );
+
+
+        const distance =
+            direction.length();
+
+
+        direction.normalize();
+
+
+        if (distance > 5) {
+
+            enemy.mesh.position.add(
+
+                direction.multiplyScalar(
+                    enemy.speed
+                )
+
+            );
+
+        }
+
+        else {
+
+            if (enemy.cooldown <= 0) {
+
+                enemyShoot(enemy);
+
+                enemy.cooldown =
+                    enemy.type === "elite"
+                    ? 45
+                    : 80;
+
+            }
+
+        }
+
+
+        enemy.mesh.rotation.y +=
+            0.02;
+
+
+        enemy.cooldown--;
+    }
+}
+
+
+/* =========================================================
+   ENEMY SHOOT
+========================================================= */
+
+function enemyShoot(enemy) {
+
+    const direction =
+        new THREE.Vector3(
+            player.x,
+            1,
+            player.z
+        )
+        .sub(enemy.mesh.position)
+        .normalize();
+
+
+    const mesh =
+        new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                0.12,
+                8,
+                8
+            ),
+
+            new THREE.MeshBasicMaterial({
+                color: 0xff3955
+            })
+
+        );
+
+
+    mesh.position.copy(
+        enemy.mesh.position
+    );
+
+
+    scene.add(mesh);
+
+
+    enemyBullets.push({
+
+        mesh: mesh,
+
+        direction: direction,
+
+        speed: 0.32,
+
+        life: 180,
+
+        damage:
+            enemy.type === "elite"
+            ? 10
+            : 6
+
+    });
+}
+
+
+/* =========================================================
+   ENEMY BULLETS
+========================================================= */
+
+function updateEnemyBullets() {
+
+    for (
+        let i =
+            enemyBullets.length - 1;
+
+        i >= 0;
+
+        i--
+    ) {
+
+        const bullet =
+            enemyBullets[i];
+
+
+        bullet.mesh.position.add(
+
+            bullet.direction
+                .clone()
+                .multiplyScalar(
+                    bullet.speed
+                )
+
+        );
+
+
+        if (
+            bullet.mesh.position
+                .distanceTo(
+                    camera.position
+                ) < 1
+        ) {
+
+            damagePlayer(
+                bullet.damage
+            );
+
+
+            scene.remove(
+                bullet.mesh
+            );
+
+
+            enemyBullets.splice(
+                i,
+                1
+            );
+
+
+            continue;
+        }
+
+
+        bullet.life--;
+
+
+        if (bullet.life <= 0) {
+
+            scene.remove(
+                bullet.mesh
+            );
+
+            enemyBullets.splice(
+                i,
+                1
+            );
+
+        }
+    }
+}
+
+
+/* =========================================================
+   PLAYER DAMAGE
+========================================================= */
+
+function damagePlayer(
+    amount
+) {
+
+    if (player.shieldOn) {
+
+        amount *= 0.2;
+
+        player.shield -=
+            amount * 1.4;
+
+    }
+
+    else {
+
+        if (player.shield > 0) {
+
+            const absorbed =
+                Math.min(
+                    player.shield,
+                    amount
+                );
+
+
+            player.shield -=
+                absorbed;
+
+
+            amount -=
+                absorbed;
+
+        }
+
+
+        player.hp -= amount;
+
+    }
+
+
+    const flash =
+        document.getElementById(
+            "damageFlash"
+        );
+
+
+    flash.style.opacity = "0.7";
+
+
+    setTimeout(() => {
+
+        flash.style.opacity = "0";
+
+    }, 80);
+
+
+    if (player.hp <= 0)
+        gameOver();
+}
+
+
+/* =========================================================
+   KILL ENEMY
+========================================================= */
+
+function killEnemy(index) {
+
+    const enemy =
+        enemies[index];
+
+
+    createExplosion(
+        enemy.mesh.position,
+        0xff5522
+    );
+
+
+    scene.remove(
+        enemy.mesh
+    );
+
+
+    enemies.splice(
+        index,
+        1
+    );
+
+
+    if (enemies.length === 0) {
+
+        wave++;
+
+
+        if (wave <= 5) {
+
+            showStory(
+
+                "SECTOR CLEARED",
+
+                "방어선이 확보됐다.<br><br>" +
+
+                "하지만 기지 깊은 곳에서 " +
+
+                "더 강한 에너지 반응이 감지된다."
+
+            );
+
+        }
+
+        else {
+
+            startBoss();
+
+        }
+    }
+}
+
+
+/* =========================================================
+   Q - PHASE BLAST
+========================================================= */
+
+function phaseBlast() {
+
+    if (paused)
+        return;
+
+
+    showMessage(
+        "PHASE BLAST"
+    );
+
+
+    const radius = 10;
+
+
+    for (
+        let i = enemies.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const enemy =
+            enemies[i];
+
+
+        const distance =
+            enemy.mesh.position
+                .distanceTo(
+                    camera.position
+                );
+
+
+        if (distance < radius) {
+
+            enemy.hp -= 70;
+
+
+            createExplosion(
+                enemy.mesh.position,
+                0x65efff
+            );
+
+
+            if (enemy.hp <= 0)
+                killEnemy(i);
+
+        }
+    }
+
+
+    if (boss) {
+
+        const distance =
+            boss.mesh.position
+                .distanceTo(
+                    camera.position
+                );
+
+
+        if (distance < radius)
+            boss.hp -= 100;
+    }
+}
+
+
+/* =========================================================
+   E - SHOCKWAVE
+========================================================= */
+
+function shockwave() {
+
+    if (paused)
+        return;
+
+
+    showMessage(
+        "GRAVITY SHOCKWAVE"
+    );
+
+
+    for (
+        let i = enemies.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const enemy =
+            enemies[i];
+
+
+        const direction =
+            enemy.mesh.position
+                .clone()
+                .sub(camera.position)
+                .normalize();
+
+
+        enemy.mesh.position.add(
+
+            direction.multiplyScalar(7)
+
+        );
+
+
+        enemy.hp -= 35;
+
+
+        if (enemy.hp <= 0)
+            killEnemy(i);
+
+    }
+}
+
+
+/* =========================================================
+   R - OVERDRIVE
+========================================================= */
+
+function overdrive() {
+
+    if (paused)
+        return;
+
+
+    if (player.overdrive > 0)
+        return;
+
+
+    player.overdrive = 600;
+
+
+    showMessage(
+        "OVERDRIVE // WEAPON OUTPUT 200%",
+        3000
+    );
+}
+
+
+/* =========================================================
+   BOSS START
+========================================================= */
+
+function startBoss() {
+
+    if (bossActive)
+        return;
+
+
+    bossActive = true;
+
+
+    showStory(
+
+        "WARNING // UNKNOWN ENTITY",
+
+        "기지 중앙부에 도달했다.<br><br>" +
+
+        "센서가 하나의 존재를 감지한다.<br>" +
+
+        "생체 반응 없음.<br>" +
+
+        "기계 반응 없음.<br><br>" +
+
+        "<b>공간 자체가 반응하고 있다.</b>"
+
+    );
+
+
+    setTimeout(() => {
+
+        spawnBoss();
+
+    }, 100);
+}
+
+
+/* =========================================================
+   SPAWN BOSS
+========================================================= */
+
+function spawnBoss() {
+
+    chapter.textContent =
+        "FINAL CHAPTER";
+
+
+    objective.textContent =
+        "ㅁㄴㅇㄹ을 처치하라";
+
+
+    bossBar.style.display =
+        "block";
+
+
+    bossName.textContent =
+        "ㅁㄴㅇㄹ // SINGULARITY";
+
+
+    const geometry =
+        new THREE.IcosahedronGeometry(
+            4,
+            2
+        );
+
+
+    const material =
+        new THREE.MeshStandardMaterial({
+
+            color: 0x290812,
+
+            emissive: 0xff003c,
+
+            emissiveIntensity: 3,
+
+            metalness: 1,
+
+            roughness: 0.15
+
+        });
+
+
+    const mesh =
+        new THREE.Mesh(
+            geometry,
+            material
+        );
+
+
+    mesh.position.set(
+        0,
+        5,
+        -20
+    );
+
+
+    scene.add(mesh);
+
+
+    boss = {
+
+        mesh: mesh,
+
+        hp: 2500,
+
+        maxHp: 2500,
+
+        cooldown: 100,
+
+        phase: 1,
+
+        teleportCooldown: 200
+
+    };
+
+
+    showMessage(
+        "ㅁㄴㅇㄹ // YOU SHOULD NOT HAVE COME HERE",
+        4000
+    );
+}
+
+
+/* =========================================================
+   BOSS AI
+========================================================= */
+
+function updateBoss() {
+
+    if (!boss)
+        return;
+
+
+    boss.mesh.rotation.x +=
+        0.008;
+
+    boss.mesh.rotation.y +=
+        0.013;
+
+
+    boss.cooldown--;
+
+    boss.teleportCooldown--;
+
+
+    const health =
+        boss.hp /
+        boss.maxHp;
+
+
+    if (health < 0.66)
+        boss.phase = 2;
+
+
+    if (health < 0.33)
+        boss.phase = 3;
+
+
+    if (boss.cooldown <= 0) {
+
+        const attack =
+            Math.floor(
+
+                Math.random() *
+
+                (
+                    boss.phase >= 2
+                    ? 5
+                    : 3
+                )
+
+            );
+
+
+        if (attack === 0)
+            bossLaser();
+
+
+        if (attack === 1)
+            bossMissiles();
+
+
+        if (attack === 2)
+            bossGun();
+
+
+        if (attack === 3)
+            bossSlash();
+
+
+        if (attack === 4)
+            bossPortal();
+
+
+        boss.cooldown =
+            boss.phase === 3
+            ? 45
+            : 75;
+    }
+
+
+    if (
+        boss.teleportCooldown <= 0
+    ) {
+
+        bossTeleport();
+
+
+        boss.teleportCooldown =
+            boss.phase === 3
+            ? 100
+            : 180;
+
+    }
+}
+
+
+/* =========================================================
+   BOSS LASER
+========================================================= */
+
+function bossLaser() {
+
+    showMessage(
+        "WARNING // DIMENSIONAL BEAM"
+    );
+
+
+    const origin =
+        boss.mesh.position.clone();
+
+
+    const target =
+        new THREE.Vector3(
+            player.x,
+            1,
+            player.z
+        );
+
+
+    const direction =
+        target
+            .sub(origin)
+            .normalize();
+
+
+    const length = 35;
+
+
+    const geometry =
+        new THREE.CylinderGeometry(
+            0.35,
+            0.35,
+            length,
+            12
+        );
+
+
+    const material =
+        new THREE.MeshBasicMaterial({
+
+            color: 0xff174d,
+
+            transparent: true,
+
+            opacity: 0.8
+
+        });
+
+
+    const beam =
+        new THREE.Mesh(
+            geometry,
+            material
+        );
+
+
+    beam.position.copy(origin);
+
+
+    beam.position.add(
+
+        direction
+            .clone()
+            .multiplyScalar(
+                length / 2
+            )
+
+    );
+
+
+    beam.quaternion.setFromUnitVectors(
+
+        new THREE.Vector3(
+            0,
+            1,
+            0
+        ),
+
+        direction
+
+    );
+
+
+    scene.add(beam);
+
+
+    setTimeout(() => {
+
+        if (
+
+            distancePointToLine(
+
+                camera.position,
+
+                origin,
+
+                direction
+
+            ) < 2.2
+
+        ) {
+
+            damagePlayer(
+                boss.phase === 3
+                ? 45
+                : 30
+            );
+
+        }
+
+
+        scene.remove(beam);
+
+    }, 650);
+}
+
+
+/* =========================================================
+   BOSS MISSILES
+========================================================= */
+
+function bossMissiles() {
+
+    showMessage(
+        "MISSILE LOCK // 4 TARGETS"
+    );
+
+
+    for (let i = 0; i < 4; i++) {
+
+        const mesh =
+            new THREE.Mesh(
+
+                new THREE.SphereGeometry(
+                    0.25,
+                    8,
+                    8
+                ),
+
+                new THREE.MeshBasicMaterial({
+                    color: 0xff8a32
+                })
+
+            );
+
+
+        mesh.position.copy(
+            boss.mesh.position
+        );
+
+
+        mesh.position.x +=
+            (Math.random() - 0.5) * 4;
+
+
+        mesh.position.y +=
+            (Math.random() - 0.5) * 4;
+
+
+        scene.add(mesh);
+
+
+        missiles.push({
+
+            mesh: mesh,
+
+            life: 220,
+
+            speed: 0.07,
+
+            damage: 20
+
+        });
+    }
+}
+
+
+/* =========================================================
+   MISSILES UPDATE
+========================================================= */
+
+function updateMissiles() {
+
+    for (
+        let i = missiles.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const missile =
+            missiles[i];
+
+
+        const target =
+            new THREE.Vector3(
+                player.x,
+                1,
+                player.z
+            );
+
+
+        const direction =
+            target
+                .sub(
+                    missile.mesh.position
+                )
+                .normalize();
+
+
+        missile.mesh.position.add(
+
+            direction.multiplyScalar(
+                missile.speed +
+                (220 - missile.life) *
+                0.0004
+            )
+
+        );
+
+
+        missile.mesh.rotation.x +=
+            0.08;
+
+        missile.mesh.rotation.z +=
+            0.05;
+
+
+        if (
+
+            missile.mesh.position
+                .distanceTo(
+                    camera.position
+                ) < 1.3
+
+        ) {
+
+            damagePlayer(
+                missile.damage
+            );
+
+
+            createExplosion(
+                missile.mesh.position,
+                0xff4400
+            );
+
+
+            scene.remove(
+                missile.mesh
+            );
+
+
+            missiles.splice(
+                i,
+                1
+            );
+
+
+            continue;
+        }
+
+
+        missile.life--;
+
+
+        if (missile.life <= 0) {
+
+            scene.remove(
+                missile.mesh
+            );
+
+            missiles.splice(
+                i,
+                1
+            );
+
+        }
+    }
+}
+
+
+/* =========================================================
+   BOSS GUN
+========================================================= */
+
+function bossGun() {
+
+    showMessage(
+        "TARGETING SYSTEM // FIRE"
+    );
+
+
+    for (let i = -2; i <= 2; i++) {
+
+        const direction =
+            new THREE.Vector3(
+                player.x,
+                1,
+                player.z
+            )
+            .sub(
+                boss.mesh.position
+            )
+            .normalize();
+
+
+        direction.x +=
+            i * 0.07;
+
+
+        direction.normalize();
+
+
+        const mesh =
+            new THREE.Mesh(
+
+                new THREE.SphereGeometry(
+                    0.18,
+                    8,
+                    8
+                ),
+
+                new THREE.MeshBasicMaterial({
+                    color: 0xff1f5a
+                })
+
+            );
+
+
+        mesh.position.copy(
+            boss.mesh.position
+        );
+
+
+        scene.add(mesh);
+
+
+        enemyBullets.push({
+
+            mesh: mesh,
+
+            direction: direction,
+
+            speed: 0.55,
+
+            life: 150,
+
+            damage: 12
+
+        });
+    }
+}
+
+
+/* =========================================================
+   SPACE-TIME SLASH
+========================================================= */
+
+function bossSlash() {
+
+    showMessage(
+        "ㅁㄴㅇㄹ // SPACETIME CUT",
+        2500
+    );
+
+
+    const slash =
+        new THREE.Mesh(
+
+            new THREE.TorusGeometry(
+                6,
+                0.12,
+                8,
+                64,
+                Math.PI
+            ),
+
+            new THREE.MeshBasicMaterial({
+                color: 0xff33dd
+            })
+
+        );
+
+
+    slash.position.copy(
+        camera.position
+    );
+
+
+    slash.rotation.x =
+        Math.PI / 2;
+
+
+    scene.add(slash);
+
+
+    setTimeout(() => {
+
+        damagePlayer(35);
+
+        scene.remove(slash);
+
+    }, 450);
+}
+
+
+/* =========================================================
+   PORTAL
+========================================================= */
+
+function bossPortal() {
+
+    showMessage(
+        "ANOMALY DETECTED // PORTAL"
+    );
+
+
+    const portal =
+        new THREE.Mesh(
+
+            new THREE.TorusGeometry(
+                3,
+                0.25,
+                12,
+                48
+            ),
+
+            new THREE.MeshBasicMaterial({
+                color: 0x9a36ff
+            })
+
+        );
+
+
+    const angle =
+        Math.random() *
+        Math.PI *
+        2;
+
+
+    portal.position.set(
+
+        Math.cos(angle) * 15,
+
+        3,
+
+        Math.sin(angle) * 15
+
+    );
+
+
+    scene.add(portal);
+
+
+    portals.push({
+
+        mesh: portal,
+
+        life: 500
+
+    });
+}
+
+
+/* =========================================================
+   PORTAL UPDATE
+========================================================= */
+
+function updatePortals() {
+
+    for (
+        let i = portals.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const portal =
+            portals[i];
+
+
+        portal.mesh.rotation.z +=
+            0.04;
+
+
+        portal.mesh.rotation.y +=
+            0.02;
+
+
+        if (
+
+            portal.mesh.position
+                .distanceTo(
+                    camera.position
+                ) < 3
+
+        ) {
+
+            damagePlayer(0.4);
+
+        }
+
+
+        portal.life--;
+
+
+        if (portal.life <= 0) {
+
+            scene.remove(
+                portal.mesh
+            );
+
+            portals.splice(
+                i,
+                1
+            );
+
+        }
+    }
+}
+
+
+/* =========================================================
+   TELEPORT
+========================================================= */
+
+function bossTeleport() {
+
+    const angle =
+        Math.random() *
+        Math.PI *
+        2;
+
+
+    const distance =
+        12 +
+        Math.random() * 12;
+
+
+    boss.mesh.position.set(
+
+        player.x +
+        Math.cos(angle) *
+        distance,
+
+        5,
+
+        player.z +
+        Math.sin(angle) *
+        distance
+
+    );
+
+
+    createExplosion(
+        boss.mesh.position,
+        0xff00dd
+    );
+
+
+    showMessage(
+        "ㅁㄴㅇㄹ // POSITION SHIFT"
+    );
+}
+
+
+/* =========================================================
+   DISTANCE POINT TO LINE
+========================================================= */
+
+function distancePointToLine(
+    point,
+    origin,
+    direction
+) {
+
+    const vector =
+        point.clone()
+            .sub(origin);
+
+
+    const projection =
+        direction.clone()
+            .multiplyScalar(
+                vector.dot(direction)
+            );
+
+
+    return vector
+        .sub(projection)
+        .length();
+}
+
+
+/* =========================================================
+   EXPLOSION
+========================================================= */
+
+function createExplosion(
+    position,
+    color
+) {
+
+    const mesh =
+        new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                0.3,
+                8,
+                8
+            ),
+
+            new THREE.MeshBasicMaterial({
+
+                color: color,
+
+                transparent: true,
+
+                opacity: 1
+
+            })
+
+        );
+
+
+    mesh.position.copy(
+        position
+    );
+
+
+    scene.add(mesh);
+
+
+    let scale = 0.5;
+
+
+    const timer =
+        setInterval(() => {
+
+            scale += 0.25;
+
+
+            mesh.scale.setScalar(
+                scale
+            );
+
+
+            mesh.material.opacity -=
+                0.08;
+
+
+            if (
+                mesh.material.opacity <= 0
+            ) {
+
+                clearInterval(timer);
+
+                scene.remove(mesh);
+
+            }
+
+        }, 30);
+}
+
+
+/* =========================================================
+   BOSS DEFEATED
+========================================================= */
+
+function defeatBoss() {
+
+    if (!boss)
+        return;
+
+
+    createExplosion(
+        boss.mesh.position,
+        0xff0088
+    );
+
+
+    scene.remove(
+        boss.mesh
+    );
+
+
+    boss = null;
+
+
+    bossBar.style.display =
+        "none";
+
+
+    showStory(
+
+        "LIUNDAZ // SILENCE",
+
+        "ㅁㄴㅇㄹ의 에너지 반응이 사라졌다.<br><br>" +
+
+        "기지 전체의 시스템이 다시 깨어난다.<br><br>" +
+
+        "하지만 마지막 로그에는 이상한 문장이 남아 있다.<br><br>" +
+
+        "<span style='color:#ff4c8a'>" +
+
+        "「그것은 하나가 아니었다.」" +
+
+        "</span>"
+
+    );
+
+
+    setTimeout(() => {
+
+        victory();
+
+    }, 500);
+}
+
+
+/* =========================================================
+   GAME OVER
+========================================================= */
+
+function gameOver() {
+
+    gameStarted = false;
+
+
+    if (document.exitPointerLock)
+        document.exitPointerLock();
+
+
+    document.getElementById(
+        "endScreen"
+    ).style.display = "flex";
+
+
+    document.getElementById(
+        "endTitle"
+    ).textContent =
+        "MISSION FAILED";
+
+
+    document.getElementById(
+        "endText"
+    ).textContent =
+        "LIUNDAZ 방어선이 붕괴했다.";
+}
+
+
+/* =========================================================
+   VICTORY
+========================================================= */
+
+function victory() {
+
+    gameStarted = false;
+
+
+    if (document.exitPointerLock)
+        document.exitPointerLock();
+
+
+    document.getElementById(
+        "endScreen"
+    ).style.display = "flex";
+
+
+    document.getElementById(
+        "endTitle"
+    ).textContent =
+        "LIUNDAZ SECURED";
+
+
+    document.getElementById(
+        "endText"
+    ).textContent =
+        "모든 적대 개체를 제거했다. " +
+        "하지만 이것이 정말 끝일까...";
+}
+
+
+/* =========================================================
+   HUD UPDATE
+========================================================= */
+
+function updateHUD() {
+
+    document.getElementById(
+        "hpFill"
+    ).style.width =
+        Math.max(
+            0,
+            player.hp
+        ) + "%";
+
+
+    document.getElementById(
+        "shieldFill"
+    ).style.width =
+        Math.max(
+            0,
+            player.shield
+        ) + "%";
+
+
+    document.getElementById(
+        "ammo"
+    ).textContent =
+        player.ammo;
+
+
+    if (boss) {
+
+        bossFill.style.width =
+
+            Math.max(
+                0,
+                boss.hp /
+                boss.maxHp *
+                100
+            ) + "%";
+
+    }
+}
+
+
+/* =========================================================
+   MAIN LOOP
+========================================================= */
+
+function animate() {
+
+    requestAnimationFrame(
+        animate
+    );
+
+
+    if (!renderer)
+        return;
+
+
+    if (
+        gameStarted &&
+        !paused
+    ) {
+
+        updatePlayer();
+
+        updateBullets();
+
+        updateEnemies();
+
+        updateEnemyBullets();
+
+        updateMissiles();
+
+        updatePortals();
+
+        updateBoss();
+
+        updateHUD();
+
+    }
+
+
+    renderer.render(
+        scene,
+        camera
+    );
+}
+
+
+/* =========================================================
+   RESIZE
+========================================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        if (!camera || !renderer)
+            return;
+
+
+        camera.aspect =
+            window.innerWidth /
+            window.innerHeight;
+
+
+        camera.updateProjectionMatrix();
+
+
+        renderer.setSize(
+
+            window.innerWidth,
+
+            window.innerHeight
+
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>
